@@ -18,11 +18,8 @@ interface Type<T> extends Function {
 type Class = { new(...args: any[]): any; };
 
 
-function creator1<T>(classRef: Constructor<T>){}
-
-function creator2(myClassParam: Class): any {
-    return new myClassParam()
-}
+function creator1<T>(classRef: Constructor<T>){ return new classRef() }
+function creator2(myClassParam: Class): any { return new myClassParam() }
 
 class MyClass {}
 creator1(MyClass)
