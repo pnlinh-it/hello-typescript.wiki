@@ -1,0 +1,2 @@
+- https://dmitripavlutin.com/typescript-index-signatures/
+- https://blog.logrocket.com/building-type-safe-dictionary-typescript/
