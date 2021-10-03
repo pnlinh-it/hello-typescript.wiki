@@ -45,3 +45,18 @@ console.log(getValue(e, "role"));
 ![image](https://user-images.githubusercontent.com/11713395/135743680-e87e572f-66e4-461f-8f05-212a9795914e.png)
 
 `T[K]` tells the compiler that the result of the getValue function will have the type of the property whose name is specified by the keyof type argument, leaving the compiler to determine the result types based on the generic type arguments used to invoke the function. For the `Product` object, that means a `name` argument will produce a `string` result, and a `price` argument will produce a `number` result. 
+
+```ts
+class Collection<T, K extends keyof T> implements Iterable<T> {
+  private items: Map<T[K], T>;
+
+  constructor(initialItems: T[] = [], private propertyName: K) {
+    this.items = new Map<T[K], T>();
+    this.add(...initialItems);
+  }
+
+  get(key: T[K]): T {
+    return this.items.get(key);
+  }
+}
+```
